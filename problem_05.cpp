@@ -6,6 +6,7 @@ struct stInfo
 {
     int Age;
     bool HasDrivingLicense;
+    bool HasRecommendation;
 };
 
 stInfo ReadInfo()
@@ -18,12 +19,22 @@ stInfo ReadInfo()
     cout << "Do you have a driver's license? (1 for Yes, 0 for No)" << endl;
     cin >> Info.HasDrivingLicense;
 
+    cout << "Do you have a recommendation? (1 for Yes, 0 for No)" << endl;
+    cin >> Info.HasRecommendation;
+
     return Info;
 }
 
 bool IsAccepted(stInfo Info)
 {
-    return (Info.Age > 21 && Info.HasDrivingLicense);
+    if (Info.HasRecommendation)
+    {
+        return true;
+    }
+    else
+    {
+        return (Info.Age > 21 && Info.HasDrivingLicense);
+    }
 }
 
 void PrintResult(stInfo Info)
